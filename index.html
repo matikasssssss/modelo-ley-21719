@@ -1,11 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Ley 21719</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafo de dependencias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: documento de una columna (máx. 1040px) con índice de dominios; cada dominio es una ficha: qué exige la ley → requisitos → cómo lo aborda la plataforma */
 :root {
   --bg: #f6f7f9;
   --surface: #ffffff;
@@ -44,772 +46,56 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--f-body); font-size: 15.5px; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 32px 64px;
-}
-.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 650; line-height: 1.2; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
-h2 { font-size: clamp(24px, 3.4vw, 30px); }
-h3 { font-size: 20px; }
-h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0; font-weight: 600; }
-p { margin: 0; max-width: 72ch; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
-.eyebrow { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.lead { font-size: 18px; color: var(--fg); max-width: 68ch; }
-.muted { color: var(--muted); }
-.stack { display: grid; gap: 16px; }
-.stack-lg { display: grid; gap: 28px; }
-section > header { display: grid; gap: 10px; }
-ul, ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
-li { max-width: 72ch; }
-
-/* Encabezado */
-.hero { display: grid; gap: 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line); padding-block-end: 32px; }
-.hero .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; color: var(--muted); }
-.hero .meta b { color: var(--fg); font-weight: 600; }
-
-/* Diagramas de flujo hechos con cajas */
-.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.flow .step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; position: relative; min-width: 0; }
-.flow .step b { font-size: 15px; }
-.flow .step span { font-size: 13.5px; color: var(--muted); }
-.flow .step .n { font-family: var(--f-mono); font-size: 12px; color: var(--accent); }
-.flow .step:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; background: var(--bg); line-height: 1; }
-.layers { display: grid; gap: 10px; }
-.layer { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-.layer.top { border-color: var(--accent); background: var(--accent-soft); }
-.layer .k { font-family: var(--f-display); font-weight: 650; font-size: 18px; }
-.layer .k small { display: block; font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-weight: 400; }
-
-/* Tablas */
-.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; background: var(--bg); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-td.id { font-family: var(--f-mono); font-weight: 500; white-space: nowrap; color: var(--accent); }
-td.nowrap { white-space: nowrap; }
-.num { font-variant-numeric: tabular-nums; text-align: right; }
-
-/* Píldoras de gravedad */
-.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
-.p-leve { color: var(--leve); background: var(--leve-soft); }
-.p-grave { color: var(--grave); background: var(--grave-soft); }
-.p-gravisima { color: var(--gravisima); background: var(--gravisima-soft); }
-.p-inst { color: var(--muted); background: var(--code); }
-.p-vol { color: var(--ok); background: var(--ok-soft); }
-.chip { display: inline-block; font-family: var(--f-mono); font-size: 11.5px; padding: 1px 7px; border-radius: 6px; background: var(--code); color: var(--fg); white-space: nowrap; }
-
-/* Índice de dominios */
-.toc { display: flex; flex-wrap: wrap; gap: 8px; }
-.toc a { text-decoration: none; font-size: 13.5px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
-.toc a b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; margin-right: 4px; }
-.toc a:hover { border-color: var(--accent); }
-
-/* Fichas de dominio */
-.dom { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; }
-.dom > summary { list-style: none; cursor: pointer; padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; }
-.dom > summary::-webkit-details-marker { display: none; }
-.dom > summary .code { font-family: var(--f-mono); font-size: 13px; color: var(--accent); }
-.dom > summary .q { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }
-.dom > summary .tog { font-size: 12.5px; color: var(--muted); }
-.dom[open] > summary .tog::after { content: "Cerrar"; }
-.dom:not([open]) > summary .tog::after { content: "Abrir"; }
-.dom .body { padding: 0 22px 24px; display: grid; gap: 22px; border-top: 1px solid var(--line); padding-top: 20px; }
-.dom .law li { padding-left: 2px; }
-.dom .law li .art { font-family: var(--f-mono); font-size: 12.5px; color: var(--accent); margin-right: 6px; white-space: nowrap; }
-.note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; max-width: 72ch; }
-.howto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.howto div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
-.howto b { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
-.howto span { font-size: 14px; }
-.badge-when { font-size: 12.5px; color: var(--muted); }
-
-/* Ejemplo trabajado */
-.chain { display: grid; gap: 10px; counter-reset: c; }
-.chain > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.chain > div > b { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
-.chain blockquote { margin: 0; font-family: var(--f-display); font-size: 16px; line-height: 1.5; }
-
-
-/* Glosario de requisitos */
-.sub { font-size: 14px; font-weight: 600; color: var(--fg); margin-top: 4px; }
-tr { scroll-margin-top: 24px; }
-tr.flash td { background: var(--accent-soft); }
-.gl-btn { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 11px 18px; font-weight: 600; font-size: 14px; box-shadow: 0 6px 18px rgba(15, 25, 40, 0.22); }
-.gl-btn:hover { filter: brightness(1.08); }
-.gl-btn .n { font-family: var(--f-mono); font-weight: 500; opacity: 0.85; margin-left: 4px; }
-.gl { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100%); z-index: 40; background: var(--surface); border-left: 1px solid var(--line); box-shadow: -10px 0 28px rgba(15, 25, 40, 0.14); display: flex; flex-direction: column; gap: 12px; padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) 16px; }
-.gl[hidden], .gl-btn[hidden] { display: none; }
-.gl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.gl-head button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; flex: none; }
-.gl-head button:hover { border-color: var(--accent); }
-.tbl td .pill { white-space: normal; }
-.gl-head b { display: block; font-family: var(--f-display); font-size: 19px; font-weight: 650; }
-.gl-head span { font-size: 12.5px; color: var(--muted); }
-.gl input[type="search"] { width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
-.gl-list { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 16px; align-content: start; padding-right: 2px; }
-.gl-group { display: grid; gap: 2px; }
-.gl-group > span { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 0 8px 4px; }
-.gl-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 8px; text-decoration: none; color: var(--fg); padding: 7px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.35; }
-.gl-item:hover, .gl-item:focus-visible { background: var(--bg); }
-.gl-item .rid { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
-.gl-item .m { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--muted); }
-.gl-item .pill { font-size: 11px; padding: 1px 7px; white-space: normal; }
-.gl-empty { font-size: 13.5px; color: var(--muted); padding: 0 8px; }
-@media (min-width: 1480px) {
-  body.gl-open .wrap { margin-right: 416px; margin-left: auto; }
-}
-
-/* Pestañas */
-.hero { border-bottom: 0; padding-block-end: 0; }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 8px; overflow-x: auto; }
-.tabs button { font: inherit; font-size: 15px; font-weight: 600; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.tabs button:hover { color: var(--fg); }
-.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-.tabpanel { display: grid; gap: 56px; }
-.tabpanel[hidden] { display: none; }
-
-/* Árbol de decisión */
-.dtree { display: grid; gap: 10px; }
-.dt-node { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
-.dt-node.root { border-color: var(--accent); background: var(--accent-soft); }
-.dt-q { font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-.dt-q .art { font-family: var(--f-mono); font-size: 12px; color: var(--accent); font-weight: 500; }
-.dt-a { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
-.dt-a > b { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 2px; }
-.dt-a a.chip { text-decoration: none; }
-.dt-a a.chip:hover { outline: 1px solid var(--accent); }
-.dt-kids { display: grid; gap: 10px; margin-left: 14px; padding-left: 16px; border-left: 2px solid var(--line); }
-.dt-branches { display: grid; gap: 10px; margin-left: 14px; padding-left: 16px; border-left: 2px solid var(--line); }
-.dt-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-
-/* Diagramas */
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 32px 16px 48px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 650; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 6px 0 10px; }
+p.lead { max-width: 72ch; color: var(--muted); line-height: 1.55; margin: 0 0 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 18px; height: 12px; border-radius: 4px; border: 2px solid; background: var(--surface); }
 .fig { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .fig svg { display: block; }
 .fig svg text { font-family: var(--f-body); fill: var(--fg); }
 .fig svg .mono { font-family: var(--f-mono); }
 .fig svg .muted { fill: var(--muted); }
-.fig svg g.muted text { fill: var(--muted); }
 .fig svg .acc { fill: var(--accent); }
-.fig svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-.reading { font-size: 14.5px; }
-.deps .edge { transition: opacity 0.15s; }
-.deps .node { cursor: default; transition: opacity 0.15s; }
+.deps .edge { transition: opacity .15s; }
+.deps .node { cursor: pointer; transition: opacity .15s; }
 .deps .node:focus { outline: none; }
-.deps .node:focus rect.box { stroke-width: 2.5; }
-.deps.hl .edge { opacity: 0.07; }
+.deps .node:focus rect.box, .deps .node.sel rect.box { stroke-width: 2.8; }
+.deps.hl .edge { opacity: .07; }
 .deps.hl .edge.on { opacity: 1; stroke: var(--accent); stroke-width: 1.8; }
-.deps.hl .node { opacity: 0.3; }
+.deps.hl .node { opacity: .3; }
 .deps.hl .node.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .deps .edge, .deps .node { transition: none; } }
-
-@media (max-width: 720px) {
-  .flow { grid-template-columns: minmax(0, 1fr); }
-  .flow .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -13px; transform: translateX(-50%); }
-  .layer, .chain > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .howto { grid-template-columns: minmax(0, 1fr); }
-  body { font-size: 15px; }
-}
+.detail { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-height: 64px; font-size: 14px; line-height: 1.5; }
+.detail .hint { color: var(--muted); }
+.detail .id { font-family: var(--f-mono); font-weight: 600; color: var(--accent); margin-right: 6px; }
+.detail .name { font-weight: 600; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 0; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; }
+footer { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
 </style>
-
+</head>
+<body>
 <div class="wrap">
-
-  <header class="hero">
-    <span class="eyebrow">Propuesta de memoria · Ingeniería Civil en Computación</span>
-    <h1>Ley 21719</h1>
-    <p class="lead">Propuesta estructurada de la ley y cómo abordarla en el proyecto de memoria. En una primera etapa, el alcance del proyecto son las empresas de menor tamaño (pymes).</p>
-    <div class="meta">
-      <span><b>Alcance inicial:</b> pymes (empresas de menor tamaño)</span>
-      <span><b>Unidad de trabajo:</b> 47 requisitos en 9 dominios, sobre una ontología común</span>
-      <span><b>Vigencia legal:</b> 1 de diciembre de 2026. El proyecto que la posterga al 15 de octubre de 2027 (Boletín 18.623-07) fue aprobado por el Senado y sigue en trámite en la Cámara de Diputados</span>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Vistas" id="tabs">
-      <button type="button" role="tab" id="tabbtn-ley" aria-controls="tab-ley" aria-selected="true">Propuesta</button>
-      <button type="button" role="tab" id="tabbtn-diagramas" aria-controls="tab-diagramas" aria-selected="false" tabindex="-1">Diagramas</button>
-    </div>
-  </header>
-
-  <div class="tabpanel" id="tab-ley" role="tabpanel" aria-labelledby="tabbtn-ley">
-  <!-- 1. La propuesta -->
-  <section class="stack-lg" id="propuesta">
-    <header>
-      <span class="eyebrow">1 · La propuesta</span>
-      <h2>La ley se organiza en capas sobre una ontología común</h2>
-      <p>La ley está escrita en títulos y artículos, pero una institución piensa en lo que tiene que tener funcionando. Por eso esta propuesta no recorre la ley artículo por artículo. Primero fija un vocabulario común con las entidades que la ley define (personas, roles, instituciones, tipos de datos y operaciones). Con ese vocabulario ordena la ley en dominios de cumplimiento, cada dominio se divide en requisitos verificables y cada requisito apunta al artículo que lo origina.</p>
-    </header>
-    <div class="layers">
-      <div class="layer top">
-        <div class="k">Dominio<small>9 en total</small></div>
-        <p>Lo que ve el usuario y la forma en que se organiza el diagnóstico. Ejemplos: Seguridad y confidencialidad, Derechos de los titulares, Terceros. Cada dominio responde una pregunta simple, como «¿podemos atender una solicitud a tiempo?».</p>
-      </div>
-      <div class="layer">
-        <div class="k">Requisito<small>R01 a R47</small></div>
-        <p>Lo que se pregunta en el autodiagnóstico y lo que entra en la hoja de ruta. Cada requisito tiene una condición de aplicación, una pregunta, una gravedad y sus dependencias. Ejemplo: R46, «aviso a la Agencia de vulneraciones con riesgo».</p>
-      </div>
-      <div class="layer">
-        <div class="k">Artículo e infracción<small>trazabilidad legal</small></div>
-        <p>El respaldo legal del requisito. Ejemplo: R46 nace del art. 14 sexies y su incumplimiento es una infracción grave (art. 34 ter k), o gravísima si el aviso se omite deliberadamente (art. 34 quáter f).</p>
-      </div>
-      <div class="layer">
-        <div class="k">Ontología<small>vocabulario base</small></div>
-        <p>Las entidades atómicas de la ley (titular, responsable, encargado, dato personal, tratamiento, finalidad, base de licitud, etc.) y sus relaciones. Todos los requisitos, preguntas y reglas se escriben con estos términos, lo que permite construir un grafo de conocimiento por debajo de la plataforma.</p>
-      </div>
-    </div>
-
-    <div class="stack">
-      <h3>Recorrido del usuario en la plataforma (tentativo)</h3>
-      <div class="flow">
-        <div class="step"><span class="n">Paso 1</span><b>Perfil</b><span>Preguntas filtro sobre la empresa y sus datos: tipos de datos, proveedores, nube extranjera, decisiones automatizadas.</span></div>
-        <div class="step"><span class="n">Paso 2</span><b>Cuestionario ramificado</b><span>No sigue el orden de la ley: cada respuesta abre o salta bloques de preguntas. Si la empresa no trata datos de menores, esas preguntas no aparecen.</span></div>
-        <div class="step"><span class="n">Paso 3</span><b>Resultado por dominio</b><span>Qué requisitos de cada dominio se cumplen y cuáles no, con la infracción que arriesga cada brecha.</span></div>
-        <div class="step"><span class="n">Paso 4</span><b>Hoja de ruta</b><span>Requisitos pendientes ordenados por dependencias y por riesgo evitado, en lenguaje simple.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Qué entra -->
-  <section class="stack-lg" id="alcance">
-    <header>
-      <span class="eyebrow">2 · Alcance</span>
-      <h2>Qué parte de la ley entra a la plataforma</h2>
-      <p>La Ley 19.628 modificada tiene 83 artículos en ocho títulos, más 8 disposiciones transitorias. No todos generan tareas para una pyme. El foco en pymes se apoya en la diferenciación de estándares (art. 14 septies) y en el principio de proporcionalidad (art. 3 c): a una pyme no se le exige lo mismo que a una gran empresa, salvo que trate datos de alto riesgo.</p>
-    </header>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Parte de la ley</th><th>Artículos</th><th>Qué regula</th><th>En la plataforma</th></tr></thead>
-        <tbody>
-          <tr><td>Disposiciones generales</td><td class="nowrap">1 a 3</td><td>Ámbito, definiciones y principios</td><td>Entra: el ámbito es la primera pregunta del perfil; las definiciones clasifican los datos; los principios respaldan los requisitos</td></tr>
-          <tr><td>Título I</td><td class="nowrap">4 a 11</td><td>Derechos del titular y procedimiento</td><td>Entra completo: dominio 5 (derechos) y referencia en el dominio 4 (transparencia)</td></tr>
-          <tr><td>Título II</td><td class="nowrap">12 a 16 sexies</td><td>Licitud, deberes, terceros, evaluación de impacto, datos sensibles y categorías especiales</td><td>Entra completo: dominios 2, 3, 4, 6, 7 y 9; las definiciones y tipos de datos forman la ontología (sección 3)</td></tr>
-          <tr><td>Título III</td><td class="nowrap">17 a 19</td><td>Datos de obligaciones económicas y financieras</td><td>Entra como condición de perfil; hoy cubierto por R06 (borrar obligaciones prescritas)</td></tr>
-          <tr><td>Título IV</td><td class="nowrap">20 a 26</td><td>Tratamiento por órganos públicos</td><td>Fuera, salvo el art. 25 (datos sobre infracciones), que entra en la taxonomía de datos y en el dominio 3. El resto queda como trabajo futuro (otra base de licitud y otro régimen de sanciones)</td></tr>
-          <tr><td>Título V</td><td class="nowrap">27 a 29</td><td>Transferencia internacional</td><td>Entra completo: dominio 8</td></tr>
-          <tr><td>Título VI</td><td class="nowrap">30 a 32 bis</td><td>Agencia de Protección de Datos Personales</td><td>Fuera su estructura interna (consejo, personal, patrimonio). Solo se considera su rol fiscalizador frente al responsable (art. 30 bis c a f)</td></tr>
-          <tr><td>Título VII</td><td class="nowrap">33 a 53</td><td>Infracciones, sanciones, procedimientos y prevención</td><td>No es un módulo: indica la gravedad de incumplir cada requisito; la prevención (48 a 53) entra en el dominio 1</td></tr>
-          <tr><td>Título VIII</td><td class="nowrap">54 y 55</td><td>Congreso, Poder Judicial y organismos autónomos</td><td>Fuera</td></tr>
-          <tr><td>Transitorios</td><td class="nowrap">1° a 8°</td><td>Vigencia, reglamentos, instalación de la Agencia</td><td>Fuera, salvo el 6° (las pymes solo reciben amonestación el primer año), que se muestra como nota en el resultado</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3. Ontología -->
-  <section class="stack-lg" id="ontologia">
-    <header>
-      <span class="eyebrow">3 · Ontología base (tentativo)</span>
-      <h2>El vocabulario común antes de los requisitos</h2>
-      <p>Antes de escribir requisitos, la propuesta extrae de la ley sus entidades atómicas: quién participa, qué datos existen, qué se hace con ellos y con qué fundamento. Cada concepto tiene una sola definición, tomada de la ley, y se usa igual en toda la plataforma.</p>
-    </header>
-
-    <div class="stack">
-      <h3>3.1 Entidades</h3>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Clase</th><th>Entidad</th><th>Qué es</th><th>Artículo</th></tr></thead>
-          <tbody>
-            <tr><td rowspan="7"><b>Personas y roles</b></td><td>Titular</td><td>Persona natural a quien se refieren los datos</td><td class="nowrap mono">2 ñ</td></tr>
-            <tr><td>Responsable</td><td>Quien decide los fines y medios del tratamiento (en este caso, la pyme)</td><td class="nowrap mono">2 n</td></tr>
-            <tr><td>Encargado o mandatario</td><td>Trata datos por cuenta del responsable, según sus instrucciones</td><td class="nowrap mono">2 x; 15 bis</td></tr>
-            <tr><td>Cesionario</td><td>Responsable que recibe datos cedidos y los usa para sus propios fines</td><td class="nowrap mono">2 v; 15</td></tr>
-            <tr><td>Delegado de protección de datos</td><td>Persona designada por la máxima autoridad para supervisar el cumplimiento</td><td class="nowrap mono">50</td></tr>
-            <tr><td>Padres o representantes</td><td>Consienten por los menores de 14 años y por los datos sensibles de los menores de 16</td><td class="nowrap mono">16 quáter</td></tr>
-            <tr><td>Herederos</td><td>Ejercen los derechos de un titular fallecido, salvo prohibición expresa</td><td class="nowrap mono">4</td></tr>
-            <tr><td rowspan="3"><b>Instituciones</b></td><td>Pyme</td><td>Responsable privado de menor tamaño; tiene estándares diferenciados</td><td class="nowrap mono">14 septies; Ley 20.416</td></tr>
-            <tr><td>Grupo empresarial</td><td>Conjunto de empresas que puede compartir un delegado y normas corporativas</td><td class="nowrap mono">28; 50</td></tr>
-            <tr><td>Agencia de Protección de Datos Personales</td><td>Autoridad que fiscaliza, resuelve reclamos y sanciona</td><td class="nowrap mono">30; 30 bis</td></tr>
-            <tr><td rowspan="3"><b>Datos y conjuntos</b></td><td>Dato personal</td><td>Información de una persona identificada o identificable (sus tipos están en 3.2)</td><td class="nowrap mono">2 f</td></tr>
-            <tr><td>Base de datos personales</td><td>Conjunto organizado de datos personales que permite relacionarlos y tratarlos</td><td class="nowrap mono">2 m</td></tr>
-            <tr><td>Fuente de acceso público</td><td>Base de datos que cualquiera puede consultar lícitamente; sus datos siguen sujetos a la ley</td><td class="nowrap mono">2 i</td></tr>
-            <tr><td rowspan="7"><b>Operaciones</b></td><td>Tratamiento</td><td>Cualquier operación sobre datos: recolectar, procesar, almacenar, comunicar, transmitir o usar</td><td class="nowrap mono">2 o</td></tr>
-            <tr><td>Comunicación</td><td>Dar a conocer datos a otros sin cederlos</td><td class="nowrap mono">2 c</td></tr>
-            <tr><td>Cesión</td><td>Transferir datos a otro responsable</td><td class="nowrap mono">2 v; 15</td></tr>
-            <tr><td>Transferencia internacional</td><td>Envío de datos fuera de Chile</td><td class="nowrap mono">27 a 29</td></tr>
-            <tr><td>Elaboración de perfiles</td><td>Tratamiento automatizado para evaluar o predecir aspectos de una persona</td><td class="nowrap mono">2 w</td></tr>
-            <tr><td>Decisión automatizada</td><td>Decisión basada solo en tratamiento automatizado que afecta significativamente al titular</td><td class="nowrap mono">8 bis</td></tr>
-            <tr><td>Anonimización y supresión</td><td>Quitar el vínculo con la persona de forma irreversible, o eliminar los datos</td><td class="nowrap mono">2 k; 2 s; 7</td></tr>
-            <tr><td rowspan="8"><b>Fundamentos y controles</b></td><td>Finalidad</td><td>Fin específico, explícito y lícito para el que se recolectan los datos</td><td class="nowrap mono">3 b</td></tr>
-            <tr><td>Base de licitud</td><td>Fundamento que permite tratar un dato: consentimiento u otra fuente legal</td><td class="nowrap mono">12; 13; 16</td></tr>
-            <tr><td>Consentimiento</td><td>Manifestación de voluntad libre, específica, inequívoca e informada</td><td class="nowrap mono">2 p; 12</td></tr>
-            <tr><td>Derecho del titular</td><td>Acceso, rectificación, supresión, oposición, portabilidad y bloqueo</td><td class="nowrap mono">2 q a u; 4 a 9</td></tr>
-            <tr><td>Medida de seguridad</td><td>Medida técnica u organizativa proporcional al riesgo</td><td class="nowrap mono">14 quinquies</td></tr>
-            <tr><td>Vulneración de seguridad</td><td>Destrucción, filtración, pérdida o acceso no autorizado a los datos</td><td class="nowrap mono">14 sexies</td></tr>
-            <tr><td>Evaluación de impacto</td><td>Análisis previo de los riesgos de un tratamiento de alto riesgo</td><td class="nowrap mono">15 ter</td></tr>
-            <tr><td>Infracción</td><td>Incumplimiento leve, grave o gravísimo, con su multa</td><td class="nowrap mono">34 bis a 35</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="stack">
-      <h3>3.2 Taxonomía de datos</h3>
-      <p>Cada dato del inventario se clasifica en una sola de estas categorías, y la categoría determina qué regla de licitud se le asocia en el dominio 3. Así el mismo dato se trata igual en toda la aplicación.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Categoría</th><th>Qué incluye</th><th>Artículo</th><th>Regla de licitud asociada</th></tr></thead>
-          <tbody>
-            <tr><td><b>Dato personal común</b></td><td>Nombre, RUT, contacto, datos laborales y otros que no son sensibles</td><td class="nowrap mono">2 f</td><td>Consentimiento u otra base del art. 13</td></tr>
-            <tr><td><b>Dato sensible</b></td><td>Origen étnico, afiliación política o sindical, situación socioeconómica, creencias, vida sexual, orientación sexual e identidad de género</td><td class="nowrap mono">2 g</td><td>Consentimiento expreso o excepción del art. 16</td></tr>
-            <tr><td>&nbsp;&nbsp;↳ Salud y perfil biológico</td><td>Datos de salud, genéticos, proteómicos o metabólicos</td><td class="nowrap mono">16 bis</td><td>Solo para fines de leyes sanitarias; prohibidos si se recolectaron en el ámbito laboral, salvo ley</td></tr>
-            <tr><td>&nbsp;&nbsp;↳ Biométrico</td><td>Huella, rostro, iris, mano o voz</td><td class="nowrap mono">16 ter</td><td>Consentimiento expreso más información específica del sistema</td></tr>
-            <tr><td><b>Categorías especiales</b></td><td>Datos de niños, niñas y adolescentes</td><td class="nowrap mono">16 quáter</td><td>Consentimiento de los padres según la edad</td></tr>
-            <tr><td></td><td>Datos con fines históricos, estadísticos o científicos</td><td class="nowrap mono">16 quinquies</td><td>Interés legítimo presunto, con medidas acreditadas</td></tr>
-            <tr><td></td><td>Datos de geolocalización</td><td class="nowrap mono">16 sexies</td><td>Bases de los arts. 12 y 13, con información reforzada</td></tr>
-            <tr><td><b>Datos sobre infracciones</b></td><td>Condenas y sanciones penales, civiles, administrativas o disciplinarias, por ejemplo al revisar proveedores o socios</td><td class="nowrap mono">25</td><td>Solo los tratan órganos públicos en los casos que fija la ley; para el resto, deber de reserva</td></tr>
-            <tr><td><b>Datos de obligaciones económicas</b></td><td>Deudas y comportamiento financiero, bancario o comercial</td><td class="nowrap mono">13 a; 17 a 19</td><td>Base propia del Título III; las obligaciones prescritas se borran</td></tr>
-            <tr><td><b>Dato seudonimizado</b></td><td>Dato que solo se reasocia con información adicional guardada aparte</td><td class="nowrap mono">2 l</td><td>Sigue siendo dato personal: misma regla que su categoría original</td></tr>
-            <tr><td><b>Dato anonimizado</b></td><td>Dato cuyo vínculo con la persona se destruyó de forma irreversible</td><td class="nowrap mono">2 k</td><td>Deja de ser dato personal: queda fuera de la ley</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">El origen del dato es una dimensión aparte: un dato de cualquier categoría puede venir de una fuente de acceso público (art. 2 i) y sigue sujeto a la ley.</p>
-    </div>
-
-    <div class="stack">
-      <h3>3.3 Relaciones principales</h3>
-      <p>Las entidades se conectan entre sí. Estas relaciones son la base del grafo de conocimiento que usaría la plataforma.</p>
-      <div class="fig">
-        <svg viewBox="0 0 860 480" width="860" height="480" role="img" aria-label="Relaciones principales entre las entidades de la ley">
-          <defs><marker id="onto-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-          <g fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#onto-arrow)">
-            <path d="M430 56 V118"/>
-            <path d="M360 38 H182"/>
-            <path d="M470 120 V88 H750 V58"/>
-            <path d="M680 146 H502"/>
-            <path d="M110 330 V158"/>
-            <path d="M180 138 H358"/>
-            <path d="M430 156 V218"/>
-            <path d="M470 156 V184 H750 V218"/>
-            <path d="M430 256 V328"/>
-            <path d="M500 248 H640 V348 H678"/>
-            <path d="M470 256 V300 H620 V448 H678"/>
-            <path d="M360 348 H182"/>
-            <path d="M430 366 V428"/>
-          </g>
-          <g font-size="11.5" class="muted">
-            <text x="422" y="92" text-anchor="end">fiscaliza</text>
-            <text x="270" y="30" text-anchor="middle">impone</text>
-            <text x="610" y="82" text-anchor="middle">designa</text>
-            <text x="590" y="140" text-anchor="middle">trata por cuenta de</text>
-            <text x="118" y="245">ejerce</text>
-            <text x="270" y="130" text-anchor="middle">se ejerce ante</text>
-            <text x="422" y="194" text-anchor="end">realiza</text>
-            <text x="610" y="178" text-anchor="middle">cede datos a</text>
-            <text x="422" y="298" text-anchor="end">opera sobre</text>
-            <text x="570" y="242" text-anchor="middle">persigue</text>
-            <text x="545" y="294" text-anchor="middle">se justifica en</text>
-            <text x="270" y="340" text-anchor="middle">concierne a</text>
-            <text x="438" y="402">se agrupa en</text>
-          </g>
-          <g font-size="13" font-weight="600" text-anchor="middle">
-            <rect x="40" y="20" width="140" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text x="110" y="43">Infracción</text>
-            <rect x="360" y="20" width="140" height="36" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.3"/><text x="430" y="43">Agencia</text>
-            <rect x="680" y="20" width="140" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="750" y="43">Delegado</text>
-            <rect x="40" y="120" width="140" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text x="110" y="143">Derecho</text>
-            <rect x="360" y="120" width="140" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="430" y="143">Responsable</text>
-            <rect x="680" y="120" width="140" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="750" y="143">Encargado</text>
-            <rect x="360" y="220" width="140" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text x="430" y="243">Tratamiento</text>
-            <rect x="680" y="220" width="140" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="750" y="243">Cesionario</text>
-            <rect x="40" y="330" width="140" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="110" y="353">Titular</text>
-            <rect x="360" y="330" width="140" height="36" rx="8" fill="var(--code)" stroke="var(--muted)" stroke-width="1.3"/><text x="430" y="353">Dato personal</text>
-            <rect x="680" y="330" width="140" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text x="750" y="353">Finalidad</text>
-            <rect x="360" y="430" width="140" height="36" rx="8" fill="var(--code)" stroke="var(--muted)" stroke-width="1.3"/><text x="430" y="453">Base de datos</text>
-            <rect x="680" y="430" width="140" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text x="750" y="453">Base de licitud</text>
-          </g>
-        </svg>
-      </div>
-      <div class="legend"><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Personas y roles</span><span><i style="background:var(--bg);border:1px solid var(--muted)"></i>Institución</span><span><i style="background:var(--code);border:1px solid var(--muted)"></i>Datos</span><span><i style="background:var(--surface);border:1px solid var(--line)"></i>Operaciones y fundamentos</span></div>
-    </div>
-  </section>
-
-  <!-- 3. Dominios -->
-  <section class="stack-lg" id="dominios">
-    <header>
-      <span class="eyebrow">4 · La ley en 9 dominios</span>
-      <h2>Qué exige la ley y cómo lo abordaría la plataforma</h2>
-      <p>Cada ficha tiene tres partes: lo que dice la ley con su artículo, los requisitos que de ahí salen y cómo los trataría la plataforma (cuándo se activan y qué evidencia se pide). El glosario con todos los requisitos se abre con el botón «Requisitos», abajo a la derecha.</p>
-    </header>
-    <nav class="toc" aria-label="Dominios">
-      <a href="#d1"><b>D1</b>Gobernanza y prevención</a>
-      <a href="#d2"><b>D2</b>Inventario y taxonomía</a>
-      <a href="#d3"><b>D3</b>Licitud y finalidad</a>
-      <a href="#d4"><b>D4</b>Transparencia</a>
-      <a href="#d5"><b>D5</b>Derechos</a>
-      <a href="#d6"><b>D6</b>Seguridad</a>
-      <a href="#d7"><b>D7</b>Terceros</a>
-      <a href="#d8"><b>D8</b>Transferencias</a>
-      <a href="#d9"><b>D9</b>Evaluación de riesgo</a>
-    </nav>
-
-    <div class="stack">
-      <details class="dom" id="d1" open>
-        <summary><span class="code">D1</span><h3>Gobernanza y prevención</h3><span class="tog"></span><span class="q">¿Quién está a cargo y cómo se previenen las infracciones?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 48</span>Todo responsable debe adoptar acciones para prevenir las infracciones de los arts. 34 bis a 34 quáter. Este deber es obligatorio.</li>
-              <li><span class="art">Art. 49</span>Puede adoptar voluntariamente un modelo de prevención de infracciones con siete elementos: delegado; medios y facultades del delegado; identificación de datos, bases y titulares; actividades de riesgo; protocolos; reportes internos y a la Agencia; sanciones internas y canal de denuncias. Sus reglas se incorporan a los contratos o al reglamento interno.</li>
-              <li><span class="art">Art. 50</span>El delegado de protección de datos lo designa la máxima autoridad, con autonomía y recursos. En una pyme puede serlo el dueño o su máxima autoridad. Las empresas de un mismo grupo empresarial pueden designar un único delegado corporativo para todas, siempre que operen con los mismos estándares y políticas y el delegado sea accesible para cada una. Asesora, supervisa, capacita, hace un plan anual, atiende a los titulares y es el contacto con la Agencia.</li>
-              <li><span class="art">Arts. 51 a 53</span>La Agencia certifica el modelo por 3 años y lo inscribe en un registro público. El reglamento es el Decreto N° 662, que se desglosa abajo.</li>
-              <li><span class="art">Art. 36 n° 5</span>Un modelo certificado es circunstancia atenuante al fijar una multa.</li>
-            </ul>
-          </div>
-          <div class="stack">
-            <h4>Decreto N° 662: reglamento del modelo de prevención</h4>
-            <p>Dictado por el Ministerio de Hacienda el 13-jun-2025, tomado de razón por la Contraloría el 28-ago-2026 y publicado en el Diario Oficial el 9-sep-2026. Detalla el modelo voluntario de los arts. 49 a 53: amplía los elementos mínimos de 7 a 10 y las funciones del delegado de 8 a 11.</p>
-            <div class="tbl">
-              <table>
-                <thead><tr><th>Artículos</th><th>Tema</th><th>Qué establece</th></tr></thead>
-                <tbody>
-                  <tr><td class="nowrap mono">Art. 1</td><td>Objeto</td><td>Regula cómo implementar, certificar, registrar y supervisar el modelo. Adoptarlo no exime de cumplir la ley.</td></tr>
-                  <tr><td class="nowrap mono">Art. 3</td><td>Contenido mínimo del modelo</td><td>a) responsable y representante legal; b) delegado; c) medios y facultades del delegado; d) caracterización de datos y tratamientos en 11 campos: tipo de dato y si es sensible, ámbito territorial, categorías de bases de datos, categorías de titulares, fines, fuente, base de licitud (e interés legítimo), destinatarios (incluidos los de otros países), transferencias internacionales, plazos de supresión y decisiones automatizadas; e) matriz de riesgos graduada según las infracciones de los arts. 34 bis a 34 quáter; f) protocolos; g) reportes internos, a la Agencia y autodenuncia; h) sanciones internas; i) canal de denuncia ante el delegado, con reserva de identidad y sin represalias; j) otras medidas.</td></tr>
-                  <tr><td class="nowrap mono">Art. 4</td><td>Incorporación</td><td>Las reglas del programa van en los contratos de trabajo o de servicios (incluidos los máximos ejecutivos) o en el reglamento interno.</td></tr>
-                  <tr><td class="nowrap mono">Art. 5</td><td>Difusión</td><td>El programa se difunde internamente y hay restricciones para publicitar la certificación.</td></tr>
-                  <tr><td class="nowrap mono">Arts. 6 a 11</td><td>Delegado</td><td>Es obligatorio dentro del modelo; puede ser interno o externo; lo designa la máxima autoridad; en una pyme puede serlo el dueño y un grupo empresarial puede compartir uno; no puede auditarse a sí mismo; su idoneidad debe poder demostrarse; sus datos de contacto se publican y se informan a la Agencia.</td></tr>
-                  <tr><td class="nowrap mono">Art. 13</td><td>Funciones del delegado</td><td>Once funciones, entre ellas asesorar y supervisar el cumplimiento, comunicar infracciones, capacitar, asesorar la evaluación de impacto, hacer un plan anual con rendición de cuentas y ser el contacto con la Agencia.</td></tr>
-                  <tr><td class="nowrap mono">Arts. 14 y 15</td><td>Certificación y vigencia</td><td>La certifica la Agencia, a solicitud del responsable, según la Ley 19.880. Dura 3 años y es renovable.</td></tr>
-                  <tr><td class="nowrap mono">Art. 16</td><td>Término del certificado</td><td>Revocación, fallecimiento del responsable, disolución de la persona jurídica, resolución judicial o cese voluntario (con aviso a la Agencia en 30 días).</td></tr>
-                  <tr><td class="nowrap mono">Arts. 17 y 18</td><td>Registro</td><td>El modelo certificado se inscribe en el Registro Nacional de Sanciones y Cumplimiento. Se puede implementar antes de la inscripción.</td></tr>
-                  <tr><td class="nowrap mono">Art. 19</td><td>Supervisión</td><td>La Agencia puede pedir información en cualquier momento; entregar información falsa o incompleta es sancionable.</td></tr>
-                  <tr><td class="nowrap mono">Art. 20</td><td>Revocación</td><td>Por incumplir los requisitos o por ser sancionado por infracciones de los arts. 34 bis a 34 quáter. Para volver a pedirla hay que acreditar que se corrigió la causa.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="note">El registro de actividades de tratamiento que pide el modelo (art. 3 d del decreto) es el mismo inventario único del dominio 2 (R01), así que no se construye dos veces. La numeración de los artículos del decreto sigue los resúmenes publicados; conviene verificarla contra el texto oficial en LeyChile antes de citarla en la memoria.</p>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D1"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>Siempre, como dominio recomendado: sus requisitos son voluntarios, salvo el deber general de prevenir infracciones (art. 48). Si la pyme quiere avanzar hacia el modelo de prevención, la plataforma muestra su avance componente por componente (R30 a R34) hasta la certificación (R28).</span></div>
-              <div><b>Evidencia que se pide</b><span>Acta de designación del delegado; plan anual; registro de capacitaciones; matriz de riesgos; protocolos; canal de denuncia; cláusulas en contratos o reglamento interno.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d2" open>
-        <summary><span class="code">D2</span><h3>Inventario y taxonomía de datos</h3><span class="tog"></span><span class="q">¿Qué datos tenemos, de quién, de qué tipo y de dónde vienen?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 14 ter d</span>La política publicada debe decir qué categorías de datos se tratan, de qué personas, a quién se comunican, para qué y con qué base.</li>
-              <li><span class="art">Art. 5</span>Ante una solicitud de acceso, el responsable debe decir qué datos tiene de esa persona, de dónde vienen, para qué los usa, a quién los entregó y por cuánto tiempo los guardará.</li>
-              <li><span class="art">Art. 49 c</span>El modelo de prevención exige identificar la información tratada, las bases de datos y los titulares. El art. 3 d del Decreto N° 662 lo detalla en once campos (ver dominio 1).</li>
-              <li><span class="art">Art. 2 f, g, k y l</span>Definen el dato personal, el sensible, el anonimizado (deja de ser dato personal) y el seudonimizado (sigue siéndolo). Con ellos se arma la taxonomía de la sección 3.2.</li>
-              <li><span class="art">Art. 2 i y 14 bis</span>Los datos de fuentes de acceso público siguen sujetos a la ley, y si la empresa los organiza o combina con otros, quedan protegidos por el deber de secreto.</li>
-            </ul>
-            <p class="note">La propuesta usa un único inventario para todos los datos, incluidos los sensibles y las categorías especiales. Cada dato se clasifica con la taxonomía y, en el dominio 3, se le asocia su base de licitud. La ley no usa la palabra «inventario», pero no tenerlo lleva directo a infracciones leves: no se puede informar la política de privacidad (arts. 14 ter y 34 bis a) ni responder una solicitud de acceso (arts. 5 y 34 bis c).</p>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D2"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R01 y R02 siempre; R35 si obtiene datos de fuentes de acceso público; R36 si anonimiza o seudonimiza datos.</span></div>
-              <div><b>Evidencia que se pide</b><span>Inventario único con columnas mínimas: área, datos, categoría según la taxonomía, titulares, finalidad, base, plazo, sistemas, fuente y terceros.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d3" open>
-        <summary><span class="code">D3</span><h3>Licitud y finalidad</h3><span class="tog"></span><span class="q">¿Con qué derecho usamos cada tipo de dato, para qué y por cuánto tiempo?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <p class="sub">Reglas generales</p>
-            <ul class="law">
-              <li><span class="art">Art. 3 a, b, c y d</span>El responsable debe poder acreditar la licitud de cada tratamiento, usar los datos solo para fines específicos y explícitos (o compatibles), tratar solo los necesarios y exactos, y guardarlos solo el tiempo necesario; después, suprimirlos o anonimizarlos.</li>
-              <li><span class="art">Art. 12</span>El consentimiento debe ser libre, informado, específico, previo e inequívoco. Se puede revocar en cualquier momento por un medio similar al usado para darlo. Se presume no libre si se pide dentro de un contrato sin ser necesario. Prueba el responsable.</li>
-              <li><span class="art">Art. 13</span>Sin consentimiento solo es lícito tratar datos si hay: a) obligaciones económicas según el Título III; b) obligación legal; c) contrato o medidas precontractuales pedidas por el titular; d) interés legítimo que no afecte los derechos del titular; e) defensa de un derecho.</li>
-              <li><span class="art">Art. 14 d</span>Los datos de tratativas que no terminan en contrato deben suprimirse o anonimizarse.</li>
-              <li><span class="art">Art. 17</span>La información sobre obligaciones prescritas debe borrarse sin que nadie lo pida.</li>
-            </ul>
-            <p class="note">Borrar datos no es solo un problema técnico. Antes de suprimir, debe haber una validación organizativa y jurídica: por ejemplo, si hay un litigio en curso o si un plazo laboral o tributario obliga a conservar el dato.</p>
-            <p class="sub">Bases de licitud según el tipo de dato (taxonomía de la sección 3.2)</p>
-            <ul class="law">
-              <li><span class="art">Art. 16</span>Los datos sensibles solo se tratan con consentimiento expreso (escrito, verbal o por medio tecnológico) o en seis excepciones: datos hechos públicos por el titular, entidades sin fines de lucro con sus miembros, interés vital, defensa de derechos, ámbito laboral o de seguridad social, y ley. El contrato y el interés legítimo no sirven como base.</li>
-              <li><span class="art">Art. 16 bis</span>Los datos de salud y perfil biológico solo se usan para los fines de las leyes sanitarias. Se prohíbe tratarlos si se recolectaron en el ámbito laboral, educativo, deportivo, de seguros o de seguridad, salvo que una ley lo autorice.</li>
-              <li><span class="art">Art. 16 ter</span>Para usar biometría (huella, rostro, iris, voz) hay que informar el sistema, la finalidad, el plazo y cómo ejercer derechos.</li>
-              <li><span class="art">Art. 16 quáter</span>Menores de 14 años: consentimiento de los padres. De 14 y 15 años: los padres consienten solo por los datos sensibles. De 16 y 17: como adultos. Siempre prima el interés superior del menor.</li>
-              <li><span class="art">Art. 16 quinquies</span>Los fines históricos, estadísticos o científicos de interés público se presumen de interés legítimo, con medidas de seguridad acreditadas.</li>
-              <li><span class="art">Art. 16 sexies</span>La geolocalización usa las bases de los arts. 12 y 13, pero hay que informar el tipo de dato, la finalidad, la duración y si se comparte con terceros.</li>
-              <li><span class="art">Art. 25</span>Los datos sobre la comisión y sanción de infracciones penales, civiles, administrativas y disciplinarias solo pueden tratarlos los organismos públicos, en los casos que fija la ley. Violar el secreto de estos datos es gravísimo (art. 34 quáter d), y también lo es tratar masivamente los registros públicos de infracciones sin autorización legal (art. 34 quáter g).</li>
-            </ul>
-            <p class="note">El art. 25 está en el título de órganos públicos y se dirige a ellos. Se incluye porque una pyme puede llegar a tratar estos datos, por ejemplo al revisar a proveedores o socios en plataformas comerciales (debida diligencia) o al pedir certificados de antecedentes, y porque las infracciones de los arts. 34 quáter d y g aplican a cualquier responsable.</p>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D3"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R03, R06, R37 y R38 siempre; R04 y R05 según la base que use; R21 a R24, R29 y R39 según las categorías de datos del inventario.</span></div>
-              <div><b>En el resultado</b><span>Se destaca: tratar datos sensibles, de menores o de infracciones a sabiendas sin cumplir la ley es gravísimo (art. 34 quáter d y e), y el art. 37 los considera para subir la multa.</span></div>
-              <div><b>Evidencia que se pide</b><span>Base de licitud por tratamiento del inventario; textos y registro de consentimientos; análisis del interés legítimo; tabla de plazos con su validación previa; si aplica, consentimientos expresos, aviso de biometría, verificación de edad y aviso de geolocalización.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d4" open>
-        <summary><span class="code">D4</span><h3>Transparencia</h3><span class="tog"></span><span class="q">¿Informamos cómo tratamos los datos y cómo contactarnos?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 14 ter</span>Publicar en la web, de forma permanente, una política con al menos doce contenidos: a) la política, su fecha y versión; b) el responsable, su representante y el encargado de prevención; c) el canal de contacto; d) categorías de datos, titulares, destinatarios, finalidades y bases; e) medidas de seguridad; f) derechos del titular; g) derecho a reclamar ante la Agencia; h) transferencias internacionales; i) plazo de conservación; j) fuente de los datos; k) derecho a retirar el consentimiento; l) decisiones automatizadas y su lógica.</li>
-              <li><span class="art">Art. 14 a</span>El responsable debe informar y poner a disposición del titular los antecedentes que acreditan la licitud del tratamiento, y entregarlos de forma expedita cuando se los pidan.</li>
-              <li><span class="art">Arts. 5 a 11</span>La información publicada debe permitir ejercer los derechos que regulan estos artículos (acceso, rectificación, supresión, oposición, decisiones automatizadas, bloqueo y portabilidad) y explicar cómo y en qué plazos hacerlo. El art. 10 exige que los medios para ejercerlos sean sencillos y expeditos. El detalle de cada derecho está en el dominio 5.</li>
-              <li><span class="art">Art. 14, inciso final</span>Un responsable sin domicilio en Chile debe mantener un correo o medio de contacto operativo.</li>
-            </ul>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D4"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R07, R08 y R40 siempre; R25 solo si la empresa no tiene domicilio en Chile.</span></div>
-              <div><b>Evidencia que se pide</b><span>Dirección web de la política publicada y del canal de contacto.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d5" open>
-        <summary><span class="code">D5</span><h3>Derechos de los titulares</h3><span class="tog"></span><span class="q">¿Podemos atender una solicitud a tiempo?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 4</span>Los derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo son personales, irrenunciables y no se pueden limitar por contrato.</li>
-              <li><span class="art">Art. 5</span>Acceso: confirmar si se tratan datos de la persona y entregar los datos, su origen, finalidades, destinatarios, plazo y, si aplica, el interés legítimo invocado.</li>
-              <li><span class="art">Art. 6</span>Rectificación: corregir datos inexactos, desactualizados o incompletos y comunicar la corrección a quienes los recibieron.</li>
-              <li><span class="art">Art. 7</span>Supresión: eliminar los datos en seis causales (ya no son necesarios, se revocó el consentimiento, se obtuvieron ilícitamente, son caducos, lo ordena una sentencia o la ley, o prosperó una oposición), salvo excepciones como una obligación legal o la defensa en un juicio.</li>
-              <li><span class="art">Art. 8</span>Oposición: dejar de tratar datos si la base es el interés legítimo, si es marketing directo o si vienen de fuentes de acceso público sin otra base.</li>
-              <li><span class="art">Art. 8 ter</span>Bloqueo: suspender temporalmente el tratamiento mientras se resuelve una solicitud de rectificación, supresión u oposición.</li>
-              <li><span class="art">Art. 8 bis</span>Derecho a no ser objeto de decisiones basadas solo en tratamiento automatizado que produzcan efectos significativos. Siempre hay derecho a explicación, intervención humana y revisión.</li>
-              <li><span class="art">Art. 9</span>La portabilidad procede si el tratamiento es automatizado y se basa en el consentimiento.</li>
-              <li><span class="art">Art. 10</span>Rectificar, suprimir y oponerse es siempre gratis; el acceso es gratis al menos una vez por trimestre.</li>
-              <li><span class="art">Art. 11</span>Responder por escrito en 30 días corridos, prorrogables una vez por 30 más. El bloqueo temporal se responde en 2 días hábiles. Si se rechaza, hay que fundamentar e informar que el titular puede reclamar ante la Agencia en 30 días hábiles.</li>
-            </ul>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D5"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R09 y R41 a R45 siempre; R10 si usa consentimiento; R11 si toma decisiones automatizadas o hace perfiles.</span></div>
-              <div><b>Evidencia que se pide</b><span>Procedimiento escrito; registro de solicitudes con fecha de ingreso y de respuesta.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d6" open>
-        <summary><span class="code">D6</span><h3>Seguridad y confidencialidad</h3><span class="tog"></span><span class="q">¿Los datos están protegidos y sabemos reaccionar ante una brecha?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 14 bis</span>Deber de secreto, que sigue después de terminada la relación con el titular y se extiende a los dependientes y encargados.</li>
-              <li><span class="art">Art. 14 quáter</span>Protección desde el diseño y por defecto: medidas antes y durante el tratamiento, y por defecto solo los datos estrictamente necesarios.</li>
-              <li><span class="art">Art. 14 quinquies</span>Medidas que aseguren confidencialidad, integridad, disponibilidad y resiliencia: seudonimización y cifrado, capacidad de restaurar los datos y pruebas periódicas. Ante un incidente, el responsable debe probar que tenía las medidas.</li>
-              <li><span class="art">Art. 14 sexies</span>Reportar a la Agencia sin dilaciones indebidas las vulneraciones que generen un riesgo razonable, y registrar todas. Si afectan datos sensibles, de menores de 14 años o financieros, avisar también a los titulares.</li>
-              <li><span class="art">Art. 14 septies</span>Los estándares mínimos se diferencian según el tamaño de la empresa; los fijará la Agencia.</li>
-            </ul>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D6"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R12 a R15 y R46 siempre; R47 si trata datos sensibles, de menores o financieros.</span></div>
-              <div><b>En el resultado</b><span>Se destaca porque incumplir la seguridad es grave (art. 34 ter j) y ocultar deliberadamente una brecha es gravísimo (art. 34 quáter f).</span></div>
-              <div><b>Evidencia que se pide</b><span>Política de seguridad; procedimiento y registro de incidentes; cláusulas de confidencialidad en contratos.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d7" open>
-        <summary><span class="code">D7</span><h3>Terceros</h3><span class="tog"></span><span class="q">¿A quién entregamos datos y con qué contrato?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 15</span>Cesión a otro responsable: solo con consentimiento, contrato con el titular, interés legítimo o ley. Debe constar por escrito con las partes, los datos y las finalidades. El cesionario pasa a ser responsable. Si faltaba un consentimiento necesario, la cesión es nula y el cesionario debe borrar los datos.</li>
-              <li><span class="art">Art. 15 bis</span>Encargado que trata datos por cuenta del responsable: contrato con objeto, duración, finalidad, tipos de datos, categorías de titulares, derechos y obligaciones. No puede subcontratar sin autorización escrita; cumple secreto y seguridad; reporta incidentes al responsable; borra o devuelve los datos al terminar. Si se desvía del encargo, pasa a ser responsable y responde solidariamente.</li>
-            </ul>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D7"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>R16 siempre; R17 si usa proveedores que tratan datos; R18 si entrega datos a otras empresas para sus propios fines.</span></div>
-              <div><b>Evidencia que se pide</b><span>Lista de terceros con su clasificación; contratos de encargo; constancia escrita de cada cesión.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d8" open>
-        <summary><span class="code">D8</span><h3>Transferencias internacionales</h3><span class="tog"></span><span class="q">¿Salen datos de Chile y con qué garantía?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 27</span>La transferencia es lícita si el país de destino es adecuado, si hay cláusulas contractuales o normas corporativas vinculantes con garantías, o si ambas partes adoptan un modelo de cumplimiento o certificación. Sin eso, solo caben transferencias específicas y no habituales: consentimiento expreso, transferencias bancarias o financieras, tratados, ley, contrato con el titular o urgencia médica, entre otras.</li>
-              <li><span class="art">Art. 28</span>La Agencia publicará la lista de países adecuados y cláusulas modelo. Quien transfiere debe acreditar que lo hizo conforme a la ley.</li>
-              <li><span class="art">Art. 29</span>La Agencia puede suspender temporalmente los envíos.</li>
-            </ul>
-            <p class="note">La lista de países adecuados y las cláusulas modelo aún no existen, porque la Agencia no está instalada. La plataforma debe marcar este requisito como provisional.</p>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D8"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>Si algún dato se guarda o envía fuera de Chile. Incluye la nube y el software extranjero.</span></div>
-              <div><b>Evidencia que se pide</b><span>Cláusulas contractuales firmadas con cada proveedor extranjero.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="dom" id="d9" open>
-        <summary><span class="code">D9</span><h3>Evaluación de riesgo</h3><span class="tog"></span><span class="q">¿Evaluamos el impacto de los tratamientos de alto riesgo?</span></summary>
-        <div class="body">
-          <div class="stack">
-            <h4>Qué exige la ley</h4>
-            <ul class="law">
-              <li><span class="art">Art. 15 ter</span>Antes de empezar un tratamiento que probablemente genere un alto riesgo, hay que evaluar su impacto. Es obligatoria siempre en cuatro casos: a) perfiles o decisiones automatizadas con efectos jurídicos significativos; b) tratamiento masivo o a gran escala; c) monitoreo sistemático de una zona de acceso público; d) datos sensibles bajo una excepción al consentimiento.</li>
-              <li><span class="art">Art. 15 ter</span>Contenido mínimo: descripción del tratamiento, finalidad, necesidad y proporcionalidad, riesgos y medidas de mitigación. Si el resultado es de alto riesgo, se puede consultar a la Agencia.</li>
-              <li><span class="art">Art. 34 quáter k</span>Omitirla es una infracción gravísima.</li>
-            </ul>
-          </div>
-          <div class="stack"><h4>Requisitos (tentativo)</h4><div class="tbl" data-dom="D9"></div></div>
-          <div class="stack">
-            <h4>Cómo lo abordaría la plataforma</h4>
-            <div class="howto">
-              <div><b>Se activa</b><span>Si el perfil marca cualquiera de los cuatro casos.</span></div>
-              <div><b>Evidencia que se pide</b><span>Documento de evaluación de impacto con los cuatro contenidos mínimos.</span></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-    </div>
-  </section>
-
-  <!-- 4. Motor -->
-  <section class="stack-lg" id="motor">
-    <header>
-      <span class="eyebrow">5 · De la ley al software</span>
-      <h2>Cómo la ley se vuelve modelo de datos, reglas y prioridades (tentativo)</h2>
-    </header>
-
-    <div class="stack">
-      <h3>5.1 Modelo de datos</h3>
-      <p>Cada entidad sale de una parte de la ley o de la ontología. Este esquema es la base de la fase de diseño de la base de datos en PostgreSQL.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Entidad</th><th>Campos principales</th><th>De dónde sale</th></tr></thead>
-          <tbody>
-            <tr><td><b>Concepto</b></td><td>id, nombre, clase (persona, institución, dato, operación, fundamento), definición, artículo, conceptos relacionados</td><td>Ontología base (sección 3)</td></tr>
-            <tr><td><b>Categoría de dato</b></td><td>id, nombre, categoría padre, ¿es dato personal?, regla de licitud asociada</td><td>Taxonomía de datos (sección 3.2)</td></tr>
-            <tr><td><b>Dominio</b></td><td>id, nombre, pregunta que responde, obligatorio o recomendado</td><td>Agrupación propuesta en esta página</td></tr>
-            <tr><td><b>Requisito</b></td><td>id, nombre simple, descripción, tipo de esfuerzo, dominio, conceptos que involucra</td><td>Obligaciones extraídas de los artículos</td></tr>
-            <tr><td><b>Artículo</b></td><td>número, inciso, título de la ley, texto</td><td>Ley 19.628 modificada</td></tr>
-            <tr><td><b>Infracción</b></td><td>letra del art. 34 bis, ter o quáter, gravedad, multa máxima en UTM, requiere dolo (sí o no)</td><td>Arts. 34 bis a 35</td></tr>
-            <tr><td><b>Condición de aplicación</b></td><td>requisito, pregunta de perfil, respuesta que lo activa</td><td>Arts. 9, 15, 15 bis, 15 ter, 16 a 16 sexies, 27</td></tr>
-            <tr><td><b>Dependencia</b></td><td>requisito previo, requisito que habilita</td><td>Orden lógico de cumplimiento</td></tr>
-            <tr><td><b>Pregunta</b></td><td>requisito, texto, respuestas (sí, parcial, no, no sé), evidencia sugerida, pregunta de la que depende y respuesta que la abre</td><td>Redacción en lenguaje simple</td></tr>
-            <tr><td><b>Institución y evaluación</b></td><td>tamaño (Ley 20.416), sector, respuestas de perfil, respuestas, fecha</td><td>Art. 14 septies (estándares según tamaño)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="stack">
-      <h3>5.2 Árbol de decisión del cuestionario</h3>
-      <p>El cuestionario no es lineal ni sigue el orden de la ley. La primera pregunta define si la ley aplica; luego se abre un bloque base que toda pyme responde, y cada respuesta afirmativa abre su propia rama de preguntas. Una respuesta negativa salta la rama completa.</p>
-      <div class="dtree" id="dtree"></div>
-    </div>
-
-    <div class="stack">
-      <h3>5.3 Gravedad de cada requisito según la ley</h3>
-      <p>La gravedad de cada requisito sale directamente de la clasificación de infracciones (arts. 34 bis a 34 quáter) y de sus multas máximas (art. 35), que se duplican de un nivel al siguiente. Se considera la infracción más grave posible sin dolo; los casos «a sabiendas» o «deliberados» se muestran como advertencia.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Gravedad</th><th>Ejemplos</th><th class="num">Multa máxima</th><th class="num">Aprox. en pesos</th></tr></thead>
-          <tbody>
-            <tr><td><span class="pill p-leve">Leve</span></td><td>No tener inventario (no se puede informar la política ni responder un acceso); no publicar la política; responder fuera de plazo</td><td class="num">5.000 UTM</td><td class="num">$361 millones</td></tr>
-            <tr><td><span class="pill p-grave">Grave</span></td><td>Tratar sin base; fallas de seguridad; transferir sin garantías</td><td class="num">10.000 UTM</td><td class="num">$722 millones</td></tr>
-            <tr><td><span class="pill p-gravisima">Gravísima</span></td><td>Omitir la evaluación de impacto; ocultar una brecha; violar el secreto de datos sensibles o de infracciones</td><td class="num">20.000 UTM</td><td class="num">$1.443 millones</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="muted" style="font-size:13.5px">Montos en pesos calculados con la UTM de octubre de 2026 ($72.151). Con reincidencia la multa puede triplicarse y, en empresas que no son de menor tamaño, llegar al 2% o 4% de sus ingresos anuales (art. 35).</p>
-    </div>
-
-  </section>
-
+  <span class="eyebrow">Ley N.º 21.719 · Modelo normativo preliminar</span>
+  <h1>Grafo de dependencias entre requisitos</h1>
+  <p class="lead">Cada flecha va del requisito previo al que habilita, y cada columna agrupa los requisitos según cuántos pasos previos requieren. Pasa el cursor sobre un requisito, o selecciónalo, para ver solo sus conexiones y su detalle.</p>
+  <div class="legend" aria-label="Gravedad asociada">
+    <span><i style="border-color:var(--gravisima)"></i>Gravísima</span>
+    <span><i style="border-color:var(--grave)"></i>Grave</span>
+    <span><i style="border-color:var(--leve)"></i>Leve</span>
+    <span><i style="border-color:var(--ok)"></i>Voluntario (modelo de prevención)</span>
   </div>
-
-  <div class="tabpanel" id="tab-diagramas" role="tabpanel" aria-labelledby="tabbtn-diagramas" hidden>
-    <section class="stack-lg">
-      <header>
-        <span class="eyebrow">Diagramas (tentativo)</span>
-        <h2>La propuesta en dos diagramas</h2>
-        <p>Ambos se generan a partir del mismo catálogo de requisitos de la pestaña «Propuesta», así que siempre coinciden con él. Los diagramas anchos se pueden desplazar hacia el lado.</p>
-      </header>
-      <nav class="toc" aria-label="Diagramas">
-        <a href="#g-arbol"><b>1</b>Árbol de la propuesta</a>
-        <a href="#g-dep"><b>2</b>Dependencias entre requisitos</a>
-      </nav>
-    </section>
-
-    <section class="stack" id="g-arbol">
-      <h3>1 · Árbol de la propuesta: ley, dominios y requisitos</h3>
-      <p class="reading">La ley se descompone en 9 dominios y cada dominio en sus requisitos. El punto de color de cada requisito indica la gravedad si se incumple, y al final de la línea va el artículo que lo origina.</p>
-      <div class="fig" id="fig-arbol"></div>
-      <div class="legend"><span><i style="background:var(--gravisima)"></i>Gravísima</span><span><i style="background:var(--grave)"></i>Grave</span><span><i style="background:var(--leve)"></i>Leve</span><span><i style="background:var(--ok)"></i>Voluntario o recomendado</span></div>
-    </section>
-
-    <section class="stack" id="g-dep">
-      <h3>2 · Dependencias entre requisitos</h3>
-      <p class="reading">Cada flecha va del requisito previo al que habilita, y las columnas muestran cuántos pasos previos tiene cada uno. Pasa el cursor sobre un requisito (o selecciónalo con el teclado) para ver solo sus conexiones.</p>
-      <div class="fig" id="fig-dep"></div>
-      <div class="legend"><span><i style="background:var(--gravisima)"></i>Gravísima</span><span><i style="background:var(--grave)"></i>Grave</span><span><i style="background:var(--leve)"></i>Leve</span><span><i style="background:var(--ok)"></i>Voluntario o recomendado</span></div>
-    </section>
-  </div>
-
+  <div class="fig" id="fig-dep"></div>
+  <div class="detail" id="detail" aria-live="polite"><span class="hint">Selecciona un requisito para ver su nombre, fuente, gravedad y dependencias.</span></div>
+  <footer>Versión preliminar del catálogo de requisitos. No constituye asesoría legal.</footer>
 </div>
-
-<button type="button" class="gl-btn" id="gl-open" aria-controls="glosario" aria-expanded="false">Requisitos<span class="n" id="gl-count"></span></button>
-<aside class="gl" id="glosario" hidden aria-label="Glosario de requisitos">
-  <div class="gl-head">
-    <div><b>Glosario de requisitos</b><span>Tentativo · toca uno para ir a su ficha</span></div>
-    <button type="button" id="gl-close">Ocultar</button>
-  </div>
-  <input type="search" id="gl-q" placeholder="Buscar por ID, nombre, artículo o dominio" aria-label="Buscar requisito">
-  <div class="gl-list" id="gl-list"></div>
-</aside>
-
 <script>
 (function () {
-  var DOMS = {
-    D1: 'Gobernanza y prevención', D2: 'Inventario y taxonomía de datos', D3: 'Licitud y finalidad', D4: 'Transparencia',
-    D5: 'Derechos', D6: 'Seguridad', D7: 'Terceros', D8: 'Transferencias', D9: 'Evaluación de riesgo'
-  };
-  // c: condición de aplicación (clave del árbol de decisión, 'siempre' o 'vol'); gk: tipo de gravedad
   var R = [
     { id: 'R26', n: 'Capacitación del personal', a: '48, 50 d; D662 13', c: 'vol', q: '¿Quienes tratan datos recibieron formación sobre la ley?', g: 'Recomendado (deber de prevenir, art. 48)', gk: 'vol', e: 'Organizativo', d: ['R01'], dom: 'D1' },
     { id: 'R27', n: 'Delegado de protección de datos', a: '50; D662 6 a 11', c: 'vol', q: '¿Hay una persona designada por la máxima autoridad, con autonomía y recursos?', g: 'Voluntario', gk: 'vol', e: 'Organizativo', d: [], dom: 'D1' },
@@ -823,7 +109,7 @@ tr.flash td { background: var(--accent-soft); }
     { id: 'R02', n: 'Clasificación según la taxonomía de datos', a: '2 f, g, k, l; 16 a 16 sexies; 25', c: 'siempre', q: '¿Cada dato del inventario está clasificado (común, sensible, especial, de infracciones, seudonimizado o anonimizado)?', g: 'Leve (34 bis a): la política debe informar las categorías de datos', gk: 'leve', e: 'Organizativo', d: ['R01'], dom: 'D2' },
     { id: 'R35', n: 'Datos de fuentes de acceso público', a: '2 i, 8 c, 14 bis', c: 'fuentes', q: '¿Sabe qué datos obtiene de fuentes de acceso público y los trata con las mismas reglas que el resto?', g: 'Grave si se viola el secreto de datos públicos organizados o combinados (34 ter i)', gk: 'grave', e: 'Organizativo', d: ['R01'], dom: 'D2' },
     { id: 'R36', n: 'Anonimización y seudonimización bien aplicadas', a: '2 k, 2 l, 14 quinquies a', c: 'anonim', q: '¿Verifica que los datos anonimizados no se puedan reasociar a una persona y trata los seudonimizados como datos personales?', g: 'Grave si se tratan como anónimos datos que siguen siendo personales (34 ter a)', gk: 'grave', e: 'Técnico', d: ['R02'], dom: 'D2' },
-    { id: 'R03', n: 'Base de licitud documentada por tratamiento', a: '3 a, 12, 13', c: 'siempre', q: '¿Puede indicar y probar la base legal de cada tratamiento del inventario?', g: 'Grave (34 ter a)', gk: 'grave', e: 'Legal', d: ['R01', 'R02'], dom: 'D3' },
+    { id: 'R03', n: 'Base de licitud documentada por tratamiento', a: '3 a, 12, 13, 16 a 16 sexies', c: 'siempre', q: '¿Puede indicar y probar la base legal de cada tratamiento del inventario?', g: 'Grave (34 ter a)', gk: 'grave', e: 'Legal', d: ['R01', 'R02'], dom: 'D3' },
     { id: 'R04', n: 'Gestión del consentimiento: evidencia y revocación', a: '12', c: 'consent', q: '¿Guarda prueba de cada consentimiento y permite revocarlo igual de fácil?', g: 'Grave (34 ter a)', gk: 'grave', e: 'Técnico', d: ['R03'], dom: 'D3' },
     { id: 'R05', n: 'Ponderación del interés legítimo', a: '13 d, 8 a', c: 'interes', q: '¿Documentó por qué su interés no afecta los derechos del titular?', g: 'Grave (34 ter a)', gk: 'grave', e: 'Legal', d: ['R03'], dom: 'D3' },
     { id: 'R37', n: 'Uso solo para fines informados o compatibles', a: '3 b', c: 'siempre', q: '¿Usa los datos solo para los fines que informó al recolectarlos, o para fines compatibles?', g: 'Grave (34 ter a); gravísima si el desvío es malicioso (34 quáter b)', gk: 'grave', e: 'Organizativo', d: ['R03'], dom: 'D3' },
@@ -860,78 +146,6 @@ tr.flash td { background: var(--accent-soft); }
     { id: 'R20', n: 'Evaluación de impacto', a: '15 ter', c: 'riesgo', q: '¿Evaluó por escrito los riesgos para las personas antes de iniciar ese tratamiento?', g: 'Gravísima (34 quáter k)', gk: 'gravisima', e: 'Legal y técnico', d: ['R01', 'R02', 'R03'], dom: 'D9' }
   ];
   var BY = {}; R.forEach(function (r) { BY[r.id] = r; });
-
-  var COND_TXT = {
-    siempre: 'Siempre', vol: 'Recomendado o voluntario', cert: 'Busca certificar el modelo', consent: 'Usa consentimiento', interes: 'Usa interés legítimo',
-    portab: 'Tratamiento automatizado basado en consentimiento', auto: 'Decisiones automatizadas o perfiles',
-    riesgo: 'Perfiles, gran escala, cámaras en zona pública o sensibles sin consentimiento', sens: 'Trata datos sensibles', bio: 'Usa biometría',
-    menores: 'Trata datos de menores', geo: 'Trata datos de ubicación', invest: 'Fines históricos, estadísticos o científicos',
-    antec: 'Trata datos sobre infracciones o antecedentes', fuentes: 'Obtiene datos de fuentes de acceso público', anonim: 'Anonimiza o seudonimiza datos',
-    aviso: 'Trata datos sensibles, de menores de 14 o financieros', encarg: 'Usa proveedores que tratan datos', cede: 'Cede datos a otras empresas',
-    extranj: 'Datos fuera de Chile', sinDom: 'Sin domicilio en Chile'
-  };
-
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function pill(r) { return '<span class="pill p-' + r.gk + '">' + esc(r.g) + '</span>'; }
-
-  // Tablas de requisitos por dominio
-  document.querySelectorAll('.tbl[data-dom]').forEach(function (box) {
-    var dom = box.getAttribute('data-dom');
-    var rows = R.filter(function (r) { return r.dom === dom; }).sort(function (x, y) { return x.id < y.id ? -1 : 1; }).map(function (r) {
-      return '<tr id="req-' + r.id + '"><td class="id">' + r.id + '</td><td><b>' + esc(r.n) + '</b><br><span class="muted" style="font-size:13px">' + esc(r.q) + '</span></td>' +
-        '<td class="nowrap mono">' + esc(r.a) + '</td><td>' + esc(COND_TXT[r.c]) + '</td><td>' + pill(r) + '</td><td>' + esc(r.e) + '</td><td class="nowrap mono">' + (r.d.length ? r.d.join(', ') : '—') + '</td></tr>';
-    }).join('');
-    box.innerHTML = '<table><thead><tr><th>ID</th><th>Requisito y pregunta de autodiagnóstico</th><th>Artículos</th><th>Aplica si</th><th>Si se incumple</th><th>Esfuerzo</th><th>Depende de</th></tr></thead><tbody>' + rows + '</tbody></table>';
-  });
-
-
-  // Árbol de decisión del cuestionario
-  var TREE = [
-    { q: '¿Usa el consentimiento como base para algún tratamiento?', art: '12', on: ['R04'], kids: [
-      { q: '¿Ese tratamiento es automatizado?', art: '9', on: ['R10'] } ] },
-    { q: '¿Usa el interés legítimo como base?', art: '13 d', on: ['R05'] },
-    { q: '¿Trata datos sensibles?', art: '16', on: ['R21'], kids: [
-      { q: '¿Usa huella, rostro, iris o voz?', art: '16 ter', on: ['R22'] },
-      { q: '¿Trata alguno sin consentimiento, bajo una excepción legal (por ejemplo, licencias médicas)?', art: '15 ter d', on: ['R20'] } ] },
-    { q: '¿Trata datos de menores de 18 años?', art: '16 quáter', on: ['R23'] },
-    { q: '¿Trata datos sensibles, de menores de 14 años o financieros?', art: '14 sexies', on: ['R47'] },
-    { q: '¿Trata datos de ubicación?', art: '16 sexies', on: ['R24'] },
-    { q: '¿Consulta o guarda datos sobre condenas, juicios o sanciones de personas?', art: '25', on: ['R29'] },
-    { q: '¿Trata datos con fines históricos, estadísticos o científicos?', art: '16 quinquies', on: ['R39'] },
-    { q: '¿Obtiene datos de fuentes de acceso público?', art: '2 i', on: ['R35'] },
-    { q: '¿Anonimiza o seudonimiza datos?', art: '2 k y l', on: ['R36'] },
-    { q: '¿Usa proveedores que tratan datos por su cuenta?', art: '15 bis', on: ['R17'] },
-    { q: '¿Entrega datos a otras empresas para sus propios fines?', art: '15', on: ['R18'] },
-    { q: '¿Algún dato se guarda o envía fuera de Chile (incluida la nube)?', art: '27', on: ['R19'] },
-    { q: '¿Toma decisiones automatizadas sobre personas o hace perfiles?', art: '8 bis; 15 ter a', on: ['R11', 'R20'] },
-    { q: '¿Trata datos a gran escala o vigila con cámaras una zona de acceso público?', art: '15 ter b y c', on: ['R20'] },
-    { q: '¿La empresa no tiene domicilio en Chile?', art: '10; 14', on: ['R25'] },
-    { q: '¿Quiere avanzar hacia el modelo de prevención de infracciones?', art: '49', on: ['R27', 'R26', 'R30', 'R31', 'R32', 'R33', 'R34'], kids: [
-      { q: '¿Busca certificarlo ante la Agencia?', art: '51', on: ['R28'] } ] }
-  ];
-  function chips(ids) { return ids.map(function (id) { return '<a class="chip" href="#req-' + id + '" title="' + esc(BY[id].n) + '">' + id + '</a>'; }).join(' '); }
-  function branch(n) {
-    return '<div class="dt-node"><div class="dt-q">' + esc(n.q) + '<span class="art">art. ' + esc(n.art) + '</span></div>' +
-      '<div class="dt-a"><b>Sí →</b>' + chips(n.on) + '<span class="muted">· No → se salta la rama</span></div>' +
-      (n.kids ? '<div class="dt-kids">' + n.kids.map(branch).join('') + '</div>' : '') + '</div>';
-  }
-  var base = R.filter(function (r) { return r.c === 'siempre'; }).map(function (r) { return r.id; }).sort();
-  document.getElementById('dtree').innerHTML =
-    '<div class="dt-node root"><div class="dt-q">¿Trata datos de personas naturales en Chile, o dirigidos a personas en Chile?<span class="art">arts. 1 y 1 bis</span></div>' +
-    '<div class="dt-a"><b>No →</b><span>la ley no aplica y el diagnóstico termina.</span></div></div>' +
-    '<div class="dt-branches"><span class="dt-label">Sí → bloque base (toda pyme lo responde)</span>' +
-    '<div class="dt-node"><div class="dt-a"><b>' + base.length + ' requisitos</b>' + chips(base) + '</div></div>' +
-    '<span class="dt-label">Ramas condicionales (cada «sí» abre su bloque)</span>' + TREE.map(branch).join('') + '</div>';
-  document.getElementById('dtree').addEventListener('click', function (e) {
-    var a = e.target.closest('a.chip'); if (!a) return;
-    e.preventDefault();
-    var row = document.getElementById(a.getAttribute('href').slice(1)); if (!row) return;
-    var card = row.closest('details'); if (card && !card.open) card.open = true;
-    row.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-    row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1600);
-  });
-
-  // ===== Datos auxiliares para los diagramas =====
   var SHORT = { R01: 'Inventario único', R02: 'Taxonomía', R03: 'Bases de licitud', R04: 'Consentimiento', R05: 'Interés legítimo', R06: 'Plazos y borrado',
     R07: 'Política publicada', R08: 'Canal de contacto', R09: 'Proced. solicitudes', R10: 'Portabilidad', R11: 'Decisiones autom.', R12: 'Seguridad',
     R13: 'Diseño y defecto', R14: 'Registro vulneraciones', R15: 'Confidencialidad', R16: 'Mapa de terceros', R17: 'Contratos encargo', R18: 'Cesiones',
@@ -942,46 +156,11 @@ tr.flash td { background: var(--accent-soft); }
     R40: 'Antecedentes licitud', R41: 'Acceso', R42: 'Rectificación', R43: 'Supresión', R44: 'Oposición', R45: 'Bloqueo',
     R46: 'Aviso a la Agencia', R47: 'Aviso a titulares' };
   var GC = { gravisima: 'var(--gravisima)', grave: 'var(--grave)', leve: 'var(--leve)', inst: 'var(--muted)', vol: 'var(--ok)' };
-  var GL = { gravisima: 'Gravísima', grave: 'Grave', leve: 'Leve', inst: 'Base para otros requisitos', vol: 'Voluntario o recomendado' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function byId(a, b) { return a.id < b.id ? -1 : 1; }
   function svg(w, h, label, inner, cls) {
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(label) + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + inner + '</svg>';
   }
-
-  // 1 · Árbol
-  function drawTree() {
-    var rowH = 24, gap = 14, top = 16, y = top, leaves = [], domY = {};
-    Object.keys(DOMS).forEach(function (dk) {
-      var y0 = y;
-      R.filter(function (r) { return r.dom === dk; }).sort(byId).forEach(function (r) { leaves.push({ r: r, y: y + rowH / 2 }); y += rowH; });
-      domY[dk] = (y0 + y) / 2; y += gap;
-    });
-    var H = y - gap + top, W = 1180, rootY = H / 2, out = '';
-    Object.keys(DOMS).forEach(function (dk) {
-      var dy = domY[dk];
-      out += '<path d="M132 ' + rootY + ' C152 ' + rootY + ' 150 ' + dy + ' 170 ' + dy + '" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
-    });
-    leaves.forEach(function (l) {
-      var dy = domY[l.r.dom];
-      out += '<path d="M406 ' + dy + ' C428 ' + dy + ' 430 ' + l.y + ' 452 ' + l.y + '" fill="none" stroke="var(--line)" stroke-width="1.2"/>';
-    });
-    out += '<rect x="8" y="' + (rootY - 24) + '" width="124" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
-      '<text x="70" y="' + (rootY - 3) + '" text-anchor="middle" font-size="14" font-weight="700">Ley 21.719</text>' +
-      '<text x="70" y="' + (rootY + 14) + '" text-anchor="middle" font-size="11" class="muted">(Ley 19.628 mod.)</text>';
-    Object.keys(DOMS).forEach(function (dk) {
-      var dy = domY[dk], n = R.filter(function (r) { return r.dom === dk; }).length;
-      out += '<rect x="170" y="' + (dy - 17) + '" width="236" height="34" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/>' +
-        '<text x="182" y="' + (dy + 4.5) + '" font-size="13"><tspan class="mono acc" font-size="12">' + dk + '</tspan><tspan dx="6" font-weight="600">' + esc(DOMS[dk]) + '</tspan><tspan class="muted" dx="5" font-size="11.5">(' + n + ')</tspan></text>';
-    });
-    leaves.forEach(function (l) {
-      var r = l.r;
-      out += '<circle cx="458" cy="' + l.y + '" r="4.5" fill="' + GC[r.gk] + '"/>' +
-        '<text x="470" y="' + (l.y + 4) + '" font-size="12.5"><tspan class="mono acc" font-size="11.5">' + r.id + '</tspan><tspan dx="8">' + esc(r.n) + '</tspan><tspan class="muted" dx="6" font-size="11.5">· art. ' + esc(r.a) + '</tspan></text>';
-    });
-    document.getElementById('fig-arbol').innerHTML = svg(W, H, 'Árbol: la ley se divide en 9 dominios y ' + R.length + ' requisitos', out);
-  }
-
-  // 2 · Dependencias
   function drawDeps() {
     var depth = {};
     function dep(id) { if (depth[id] != null) return depth[id]; var r = BY[id]; depth[id] = r.d.length ? 1 + Math.max.apply(null, r.d.map(dep)) : 0; return depth[id]; }
@@ -1039,90 +218,30 @@ tr.flash td { background: var(--accent-soft); }
       n.addEventListener('blur', function () { hi(null); });
     });
   }
+  drawDeps();
 
-  // ===== Pestañas =====
-  var TABS = ['ley', 'diagramas'], drawn = false;
-  function showTab(name, setHash) {
-    TABS.forEach(function (t) {
-      var on = t === name;
-      document.getElementById('tab-' + t).hidden = !on;
-      var b = document.getElementById('tabbtn-' + t);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-    });
-    if (name === 'diagramas' && !drawn) { drawn = true; drawTree(); drawDeps(); }
-    if (setHash) { try { history.replaceState(null, '', '#' + name); } catch (e) {} }
+  var sv = document.querySelector('#fig-dep svg'), det = document.getElementById('detail'), sel = null;
+  var kids = {}; R.forEach(function (r) { r.d.forEach(function (p) { (kids[p] = kids[p] || []).push(r.id); }); });
+  function list(ids) { return ids && ids.length ? ids.slice().sort().map(function (id) { return id + ' ' + esc(SHORT[id]); }).join(' · ') : '—'; }
+  function show(id) {
+    if (!id) { det.innerHTML = '<span class="hint">Selecciona un requisito para ver su nombre, fuente, gravedad y dependencias.</span>'; return; }
+    var r = BY[id];
+    det.innerHTML = '<span class="id">' + r.id + '</span><span class="name">' + esc(r.n) + '</span>' +
+      '<dl><dt>Fuente</dt><dd>Art. ' + esc(r.a) + '</dd><dt>Gravedad</dt><dd>' + esc(r.g) + '</dd>' +
+      '<dt>Depende de</dt><dd>' + list(r.d) + '</dd><dt>Habilita</dt><dd>' + list(kids[id]) + '</dd></dl>';
   }
-  TABS.forEach(function (t, i) {
-    var b = document.getElementById('tabbtn-' + t);
-    b.addEventListener('click', function () {
-      showTab(t, true);
-      var tabs = document.getElementById('tabs');
-      if (tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView({ block: 'start' });
-    });
-    b.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
-      showTab(n, true); document.getElementById('tabbtn-' + n).focus();
+  sv.querySelectorAll('.node').forEach(function (n) {
+    var id = n.getAttribute('data-id');
+    n.addEventListener('mouseenter', function () { show(id); });
+    n.addEventListener('mouseleave', function () { show(sel); });
+    n.addEventListener('focus', function () { show(id); });
+    n.addEventListener('click', function () {
+      sel = sel === id ? null : id;
+      sv.querySelectorAll('.node').forEach(function (m) { m.classList.toggle('sel', m.getAttribute('data-id') === sel); });
+      show(sel);
     });
   });
-  function fromHash() {
-    var h = decodeURIComponent(location.hash.slice(1));
-    if (!h) return;
-    if (TABS.indexOf(h) !== -1) { showTab(h); return; }
-    var el = document.getElementById(h);
-    var panel = el && el.closest('.tabpanel');
-    if (panel && panel.hidden) { showTab(panel.id.replace('tab-', '')); requestAnimationFrame(function () { el.scrollIntoView(); }); }
-  }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-
-  // Glosario
-  var glBtn = document.getElementById('gl-open'), gl = document.getElementById('glosario');
-  var glList = document.getElementById('gl-list'), glQ = document.getElementById('gl-q');
-  document.getElementById('gl-count').textContent = ' (' + R.length + ')';
-  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  function drawGl() {
-    var q = norm(glQ.value.trim());
-    var html = '';
-    Object.keys(DOMS).forEach(function (dk) {
-      var items = R.filter(function (r) { return r.dom === dk; }).filter(function (r) {
-        return !q || norm(r.id + ' ' + r.n + ' ' + r.a + ' ' + DOMS[dk] + ' ' + r.g).indexOf(q) !== -1;
-      }).sort(function (a, b) { return a.id < b.id ? -1 : 1; });
-      if (!items.length) return;
-      html += '<div class="gl-group"><span>' + dk + ' · ' + esc(DOMS[dk]) + '</span>' + items.map(function (r) {
-        return '<a class="gl-item" href="#req-' + r.id + '" data-id="' + r.id + '"><span class="rid">' + r.id + '</span><span>' + esc(r.n) + '</span>' +
-          '<span class="m"><span class="mono">Art. ' + esc(r.a) + '</span>' + pill(r) + '</span></a>';
-      }).join('') + '</div>';
-    });
-    glList.innerHTML = html || '<p class="gl-empty">No hay requisitos que coincidan con la búsqueda.</p>';
-  }
-  function setGl(open) {
-    gl.hidden = !open; glBtn.hidden = open;
-    glBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.classList.toggle('gl-open', open);
-    try { localStorage.setItem('glosario-abierto', open ? '1' : '0'); } catch (e) {}
-  }
-  glBtn.addEventListener('click', function () { setGl(true); glQ.focus(); });
-  document.getElementById('gl-close').addEventListener('click', function () { setGl(false); glBtn.focus(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gl.hidden) { setGl(false); glBtn.focus(); } });
-  glQ.addEventListener('input', drawGl);
-  glList.addEventListener('click', function (e) {
-    var a = e.target.closest('.gl-item'); if (!a) return;
-    e.preventDefault();
-    showTab('ley', true);
-    var row = document.getElementById('req-' + a.getAttribute('data-id')); if (!row) return;
-    var card = row.closest('details'); if (card && !card.open) card.open = true;
-    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
-    row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1600);
-    if (window.innerWidth < 1480) setGl(false);
-  });
-  drawGl();
-  var saved = null; try { saved = localStorage.getItem('glosario-abierto'); } catch (e) {}
-  setGl(saved === '1' && window.innerWidth >= 1480);
-
 })();
 </script>
-
-</body></html>
+</body>
+</html>
